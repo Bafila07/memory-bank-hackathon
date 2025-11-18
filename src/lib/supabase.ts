@@ -6,7 +6,7 @@ const supabaseAnonKey: string = import.meta.env.VITE_SUPABASE_ANON_KEY;
 // Test function to verify Supabase connection
 export async function testSupabaseConnection() {
   try {
-    const { data, error } = await supabase.from('profiles').select('count').single();
+      const { error } = await supabase.from('profiles').select('count').single();
     if (error) {
       console.error('Supabase connection test failed:', error.message);
       return false;
