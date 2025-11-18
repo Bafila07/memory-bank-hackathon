@@ -61,7 +61,7 @@ export const MemoryProvider: React.FC<MemoryProviderProps> = ({ children }) => {
       if (error) throw error;
 
       setMemories(
-        (data || []).map((m) => ({
+        (data || []).map((m: any) => ({
           id: m.id,
           patientId: m.user_id,
           title: m.title,
@@ -95,7 +95,7 @@ export const MemoryProvider: React.FC<MemoryProviderProps> = ({ children }) => {
       if (error) throw error;
 
       setReminders(
-        (data || []).map((r) => ({
+        (data || []).map((r: any) => ({
           id: r.id,
           patientId: r.patient_id,
           title: r.title,

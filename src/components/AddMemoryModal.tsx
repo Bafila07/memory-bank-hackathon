@@ -18,7 +18,7 @@ export const AddMemoryModal: React.FC<AddMemoryModalProps> = ({ onClose }) => {
   const [mediaType, setMediaType] = useState<'text' | 'image' | 'video' | 'audio'>('text');
   const [tags, setTags] = useState('');
   const [emotion, setEmotion] = useState('happy');
-  const [mediaFile, setMediaFile] = useState<File | null>(null);
+  // Removed unused mediaFile state
   const [mediaPreview, setMediaPreview] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 

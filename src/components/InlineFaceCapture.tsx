@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import * as faceapi from 'face-api.js';
 import { Camera, Check, AlertCircle, RefreshCw } from 'lucide-react';
-
+//signup 
 interface InlineFaceCaptureProps {
   onCapture: (faceDescriptor: number[]) => void;
   onError?: (error: string) => void;
