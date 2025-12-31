@@ -51,7 +51,7 @@ Data Flow : ![Data-Flow-Diagram](./diagrams/data-flow-diagram.jpeg)
 Planned System Architecture For Round 2:
 Note:- The planned system architecture represents future enhancements and is not part of the current Round-1 implementation.
 
-![Planned-Architecture](./diagrams/planned-system-architecture-for-round-2.jpeg)
+![Planned-Architecture](./diagrams/Planned-System-Architecture-For-Round-2.jpeg)
 
 
 ### Features Implemented For Round 1
