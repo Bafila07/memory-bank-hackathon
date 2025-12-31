@@ -1,218 +1,126 @@
-# Memory Bank - Alzheimer's Care Application# React + TypeScript + Vite
+# HACK THE WINTER HACKATHON
 
+## Project - Memory Bank for Alzheimer's Care App
 
+### Problem Statement
 
-A web application designed to help Alzheimer's patients preserve memories and manage daily routines through face recognition technology.This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Alzheimer’s patients gradually lose memory, routine awareness, and the ability to manage daily tasks independently. Caregivers struggle to constantly remind patients about medications, appointments, and personal moments, which increases emotional and physical stress.
 
+There is a clear need for a simple, accessible digital system that helps patients preserve memories and maintain daily routines while reducing caregiver burden.
 
+### Our Solution 
 
-## FeaturesCurrently, two official plugins are available:
+**Memory Bank for Alzheimer's Care** is a web application designed to help Alzheimer's patients and caregivers:
+- **Preserve and relive memories** with photos, videos, audio, and notes
+- **Authenticate securely and easily** using password-free face recognition
+- **Set and manage reminders** for medications, appointments, and daily tasks
+- **Track analytics** for memory and reminder usage
+- **Simple, intuitive interface** tailored for elderly users and caregivers
 
+Our Solution is mainly focused on assisting the Alzheimer's patients and caregivers with the three core themes:
+1. *Easy authentication* (no cognitive overload).
+2. *Memory preservation* (emotional and contextual recall).
+3. *Routine support* (reminders and organization for daily activities, like taking medications and attending appointments, including personalized schedules and task tracking for caregivers to help manage patient routines and reduce caregiver burden).
 
+### Solution Logic(How it Works)
 
-### 🎭 Face Recognition Authentication- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+1. **User Authentication**
 
-- **Password-free login** using facial recognition- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Users sign up and log in using a simple profile-based authentication flow.
 
-- Face capture during signup for secure authentication
+2. **Memory Creation**
 
-- Auto-login with stored credentials after face match## React Compiler
+Users add memories with a title, description, date, emotion, and optional media.
+Memories are displayed in a timeline for easy recall.
 
+3. **Reminder Management**
 
+Users can schedule reminders for tasks like medication or appointments.
+Reminders are categorized by status (active, snoozed, completed).
 
-### 💭 Memory ManagementThe React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. **Caregiver Visibility (Conceptual)**
 
-- Add and preserve precious memories
+The system is designed to later allow caregivers to monitor memory and reminder activity, providing insights into patient activity and helping caregivers manage care routines more effectively.
 
-- Store photos, notes, and important moments## Expanding the ESLint configuration
+### Diagrams:
 
-- Easy-to-use interface for patients and caregivers
+System Architecture : ![System-Architecture-Diagram](./diagrams/system-architecture.jpeg)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Data Flow : ![Data-Flow-Diagram](./diagrams/data-flow-diagram.jpeg)
 
-### ⏰ Reminders System
+Planned System Architecture For Round 2:
+Note:- The planned system architecture represents future enhancements and is not part of the current Round-1 implementation.
 
-- Set up daily reminders for medications, appointments, etc.```js
+![Planned-Architecture](./diagrams/planned-system-architecture-for-round-2.jpeg)
 
-- Time-based notificationsexport default defineConfig([
 
-- Simple reminder management  globalIgnores(['dist']),
+### Features Implemented For Round 1
 
-  {
+1. **User Authentication Using Supabase**
+   - Secure sign-up and login using supabase authentication.
+   - User profiles created and managed successfully.
 
-### 📊 Analytics Dashboard    files: ['**/*.{ts,tsx}'],
+2. **Memory and Reminder Management**
+   - Add and view memories.
+   - Create and view reminders for the daily tasks.
+   - Right now, all the memories and the reminders are stored locally on the device.
 
-- Track memory entries over time    extends: [
+3. **Simple and Accessible Interface and End-to-End Design**
+   - Clean,minimal and easy-to-navigate UI.
+   - Authentication -> Memory creation -> Remainder creation -> Data Viewing.
 
-- Monitor reminder completion      // Other configs...
+### Planned Improvements for Round 2
 
-- Visual insights for caregivers
+1. **Full Supabase Integration**
+   - Memories and reminders stored using supabase PostgreSQL database.
+   - Enable real-time data synchronisation across devices.
+   - Apply Row Level Security (RLS) for patient-caregiver separation.
 
-      // Remove tseslint.configs.recommended and replace with this
+2. **Face Recognition Authentication**
+   - Implement facial recognition for password-free login.
+   - Fully integrate the facial recognition models in the prototype.
+   - Store facial descriptors in user profiles.
+   - Improved accessibility for patients with memory challenges.
 
-## Tech Stack      tseslint.configs.recommendedTypeChecked,
+3. **Analytics Dashboard** - Visual insights for memory activity and remainder usage.
 
-      // Alternatively, use this for stricter rules
+4. **Media Support** - In Round-1, the memories support text, but we plan to expand to audio, images, and video in the future.
 
-- **Frontend**: React 18 + TypeScript + Vite      tseslint.configs.strictTypeChecked,
+5. **Remainder Intelligence** - Status Tracking (active, completed and missed), Snooze and repeat patterns and notifications.
 
-- **Styling**: Tailwind CSS      // Optionally, add this for stylistic rules
+### Technology Stack
 
-- **Backend**: Supabase (PostgreSQL + Authentication)      tseslint.configs.stylisticTypeChecked,
+- **Frontend**: React.js with Tailwind CSS for responsive design
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
+- **Face Recognition(Planned)**: TensorFlow.js or similar client-side ML library for facial recognition.
+- **Deployment**: Vercel or similar for frontend, Supabase for backend
 
-- **Face Recognition**: face-api.js
+### Impacts
 
-- **AI Models**: TinyFaceDetector, FaceLandmark68, FaceRecognition      // Other configs...
+- **For Patients**: Easy, secure access; memory preservation; routine management
+- **For Caregivers**: Insight into patient activity; reduced stress; better support.
 
-    ],
+### Prototype Screenshots
+ 
+To demonstrate the functionality and working of the current prototype, all the screenshots are included in the [prototype-screenshots](prototype-screenshots/) directory.
 
-## Setup Instructions    languageOptions: {
+### Local Setup ( Optional )
 
-      parserOptions: {
+This project requires Node.js (v16+) and npm.
 
-### Prerequisites        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+1. Clone the repository.
+2. Install all the dependencies: `npm install` 
+3. Create a .env file in the root directory:
+   - VITE_SUPABASE_URL=your_supabase_url
+   - VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+4. Start the development server: `npm run dev` 
 
-- Node.js (v16 or higher)        tsconfigRootDir: import.meta.dirname,
+### Team Name and its Members
 
-- npm or yarn      },
+- **Team Name**: Straw Hats
 
-- Supabase account      // other options...
-
-    },
-
-### Installation  },
-
-])
-
-1. Clone the repository```
-
-```bash
-
-git clone <your-repo-url>You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-cd alzeihmer-project
-
-``````js
-
-// eslint.config.js
-
-2. Install dependenciesimport reactX from 'eslint-plugin-react-x'
-
-```bashimport reactDom from 'eslint-plugin-react-dom'
-
-npm install
-
-```export default defineConfig([
-
-  globalIgnores(['dist']),
-
-3. Download face recognition models  {
-
-```bash    files: ['**/*.{ts,tsx}'],
-
-.\download-models.ps1    extends: [
-
-```      // Other configs...
-
-      // Enable lint rules for React
-
-4. Set up environment variables      reactX.configs['recommended-typescript'],
-
-Create a `.env` file in the root directory:      // Enable lint rules for React DOM
-
-```env      reactDom.configs.recommended,
-
-VITE_SUPABASE_URL=your_supabase_url    ],
-
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key    languageOptions: {
-
-```      parserOptions: {
-
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-
-5. Run database migrations in Supabase SQL Editor        tsconfigRootDir: import.meta.dirname,
-
-```sql      },
-
--- Add email and face_login_password columns to profiles      // other options...
-
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email text;    },
-
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS face_login_password text;  },
-
-])
-
--- Create trigger to auto-sync email from auth.users```
-
-CREATE OR REPLACE FUNCTION public.sync_email_to_profile()
-RETURNS TRIGGER AS $$
-BEGIN
-  UPDATE public.profiles 
-  SET email = NEW.email 
-  WHERE id = NEW.id;
-  RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
-DROP TRIGGER IF EXISTS sync_email_trigger ON auth.users;
-CREATE TRIGGER sync_email_trigger
-  AFTER INSERT OR UPDATE ON auth.users
-  FOR EACH ROW
-  EXECUTE FUNCTION public.sync_email_to_profile();
-```
-
-6. Start the development server
-```bash
-npm run dev
-```
-
-The app will be available at `http://localhost:5173` (or another port if occupied).
-
-## Usage
-
-### First Time Setup
-1. Click "Sign Up"
-2. Enter your name, role (Patient/Caregiver), email, and password
-3. Allow camera access when prompted
-4. Capture your face photo
-5. Complete signup
-
-### Login
-- **With Password**: Enter email and password
-- **With Face**: Click "Login with Face Recognition", allow camera access, and scan your face
-
-### Adding Memories
-1. Go to Dashboard
-2. Click "Add Memory"
-3. Enter title, description, and optionally upload a photo
-4. Save
-
-### Setting Reminders
-1. Navigate to Reminders section
-2. Click "Add Reminder"
-3. Set title, description, and time
-4. Save
-
-## Project Structure
-```
-alzeihmer-project/
-├── public/
-│   └── models/              # Face recognition AI models
-├── src/
-│   ├── components/          # React components
-│   ├── contexts/            # React contexts (Auth, Memory)
-│   ├── lib/                 # Supabase client
-│   └── types/               # TypeScript types
-├── supabase/
-│   ├── functions/           # Edge functions
-│   └── migration/           # Database migrations
-└── README.md
-```
-
-## License
-
-MIT
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request.
+- **Members**: 
+  - Sudhanshu Pratap - Team Leader & User Profile database design.
+  - Priyanshu Bafila - Frontend Development & UI/UX Design
+  - Vansh Jaiswal - Backend Development & Planning
+  - Sanya Sharrma - Documentation,Testing and Research.
